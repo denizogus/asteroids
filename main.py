@@ -41,6 +41,8 @@ def main():
 
         for update in updatable:
             update.update(dt)
+            if isinstance(update, Player):
+                update.shot_cooldown -= dt
 
         for asteroid in asteroids:
             if asteroid.collides_with(player):
